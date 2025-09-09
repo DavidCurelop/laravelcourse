@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,6 +8,7 @@
   <link href="{{ asset('/css/app.css') }}" rel="stylesheet" />
   <title>@yield('title', 'Online Store')</title>
 </head>
+
 <body>
   <!-- header -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-secondary py-4">
@@ -23,6 +25,11 @@
           <a class="nav-link" href="{{ route('home.contact') }}">Contact</a>
           <a class="nav-link" href="{{ route('product.index') }}">Products</a>
           <a class="nav-link" href="{{ route('product.create') }}">Create</a>
+
+          <!-- Pilots menu -->
+          @if (Route::has('pilots.create'))<a class="nav-link" href="{{ route('pilots.create') }}">Register Pilots</a> @endif
+          @if (Route::has('pilots.index')) <a class="nav-link" href="{{ route('pilots.index') }}">List Pilots</a> @endif
+          @if (Route::has('pilots.stats')) <a class="nav-link" href="{{ route('pilots.stats') }}">Pilot Stats</a> @endif
         </div>
       </div>
     </div>
@@ -54,4 +61,5 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
 </body>
+
 </html>

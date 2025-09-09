@@ -1,11 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PilotController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home.index');
-
+/*
 Route::get('/about', function () {
     $data1 = "About us - Online Store";
     $data2 = "About us";
@@ -36,6 +37,15 @@ Route::get('/contact', function () {
 
         ->with("number", $number);
 })->name("home.contact");
+*/
+Route::get('/', [PilotController::class, 'home'])->name('home');
+
+Route::prefix('pilots')->name('pilots.')->group(function () {
+    Route::get('create', [PilotController::class, 'create'])->name('create');
+    Route::post('',        [PilotController::class, 'store'])->name('store');
+    Route::get('',         [PilotController::class, 'index'])->name('index');
+    Route::get('stats',    [PilotController::class, 'stats'])->name('stats');
+});
 
 Route::get('/products', [ProductController::class, 'index'])->name('product.index');
 Route::get('/products/create', [ProductController::class, 'create'])->name('product.create');
@@ -48,3 +58,6 @@ Route::get('/image', 'App\Http\Controllers\ImageController@index')->name("image.
 Route::post('/image/save', 'App\Http\Controllers\ImageController@save')->name("image.save");
 Route::get('/image-not-di', 'App\Http\Controllers\ImageNotDIController@index')->name("imagenotdi.index");
 Route::post('/image-not-di/save', 'App\Http\Controllers\ImageNotDIController@save')->name("imagenotdi.save");
+Route::view('/about','about')->name('home.about');
+Route::view('/contact','contact')->name('home.contact');
+Route::get('/', [\App\Http\Controllers\PilotController::class,'home'])->name('home.index');
